@@ -1,0 +1,11 @@
+services:
+  research:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - archive:/archive
+    environment:
+      DATABASE_URL: ${QUANTIS_CONTAINER_DB:-sqlite:////archive/quantis.db}
+volumes:
+  archive:

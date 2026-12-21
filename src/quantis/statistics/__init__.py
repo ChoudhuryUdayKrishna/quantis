@@ -1,0 +1,1 @@
+"""QUANTIS statistics package."""
