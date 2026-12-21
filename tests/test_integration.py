@@ -40,3 +40,25 @@ def test_dashboard(tmp_path, monkeypatch):
         if page == "Research reports":
             ui.button[0].click().run()
             assert not ui.exception and ui.success
+
+
+def test_cloud_sessions_are_separate(tmp_path, monkeypatch):
+    path = tmp_path / "private.db"
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{path}")
+
+    def visit():
+        ui = AppTest.from_file("app/cloud.py", default_timeout=90).run()
+        assert not ui.exception and len(ui.metric) == 4
+        assert "Market source" not in [widget.label for widget in ui.selectbox]
+        ui.radio[0].set_value("Research reports").run()
+        assert not ui.exception and not ui.error
+        return ui
+
+    first = visit()
+    first.button[0].click().run()
+    assert first.success and not first.exception
+    first.run()
+    assert any(widget.label == "Experiment" for widget in first.selectbox)
+    second = visit()
+    assert not any(widget.label == "Experiment" for widget in second.selectbox)
+    assert not path.exists()

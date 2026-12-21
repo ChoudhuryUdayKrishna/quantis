@@ -11,8 +11,16 @@ from quantis.strategies.signals import Settings
 
 
 @st.cache_resource
-def database() -> Store:
+def local_database() -> Store:
     return Store()
+
+
+def database() -> Store:
+    if not st.session_state.get("public_demo", False):
+        return local_database()
+    if "demo_archive" not in st.session_state:
+        st.session_state.demo_archive = Store("sqlite:///:memory:")
+    return st.session_state.demo_archive
 
 
 def reports_view(

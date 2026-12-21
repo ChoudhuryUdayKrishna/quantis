@@ -19,6 +19,7 @@ from quantis.strategies.signals import HYPOTHESES, Settings
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 st.set_page_config(page_title="QUANTIS · Research", layout="wide", page_icon="◈")
+st.session_state.public_demo = bool(globals().get("PUBLIC_DEMO", False))
 st.html("""<style>
 [data-testid=stMainBlockContainer]{padding:3.3rem 3.5vw 3rem;max-width:1560px}
 [data-testid=stSidebar]{background:#0c1728;border-right:1px solid #203049}
@@ -61,9 +62,13 @@ def inputs():
     )
     st.divider()
     snapshot = None
-    source = st.selectbox(
-        "Market source", ["Synthetic sample", "CSV", "Yahoo Finance", "Saved snapshot"]
-    )
+    if st.session_state.public_demo:
+        st.caption("Public demo · Synthetic data only. Saved experiments last for this session.")
+        source = "Synthetic sample"
+    else:
+        source = st.selectbox(
+            "Market source", ["Synthetic sample", "CSV", "Yahoo Finance", "Saved snapshot"]
+        )
     if source == "Synthetic sample":
         data = sample()
         basis = "Synthetic"
@@ -167,6 +172,8 @@ def main():
         lines(bars[["close"]])
         st.dataframe(bars)
         st.download_button("Export universe", data.to_csv(index=False), "market.csv")
+        if st.session_state.public_demo:
+            return
         if not snapshot and st.button("Cache prices locally"):
             st.success("Saved snapshot " + database().snapshot(data, source, basis)[:12])
         st.subheader("Macroeconomic context · FRED")

@@ -25,6 +25,7 @@ from sqlalchemy import (
     event,
     select,
 )
+from sqlalchemy.pool import StaticPool
 
 from quantis.backtesting.engine import compare
 from quantis.backtesting.portfolio import PortfolioSettings, run_portfolio
@@ -168,10 +169,16 @@ def clean(data: dict) -> dict:
 
 class Store:
     def __init__(self, url: str | None = None):
-        load_dotenv()
-        self.db = create_engine(
-            url or os.getenv("DATABASE_URL", "sqlite:///quantis.db"), pool_pre_ping=True
-        )
+        if url is None:
+            load_dotenv()
+            url = os.getenv("DATABASE_URL", "sqlite:///quantis.db")
+        if url == "sqlite:///:memory:":
+            # Streamlit reruns may switch threads. Retain exactly one connection per session.
+            self.db = create_engine(
+                url, poolclass=StaticPool, connect_args={"check_same_thread": False}
+            )
+        else:
+            self.db = create_engine(url, pool_pre_ping=True)
         if self.db.dialect.name == "sqlite":
             event.listen(self.db, "connect", lambda db, _: db.execute("PRAGMA foreign_keys=ON"))
         schema.create_all(self.db)

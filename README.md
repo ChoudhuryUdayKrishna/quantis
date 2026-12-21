@@ -158,6 +158,10 @@ Open [API documentation](http://127.0.0.1:8000/docs) for the POST /backtest sche
 
 The offline test suite covers price validation, prefix invariance, order accounting, risk quantiles, allocation constraints, walk-forward boundaries, report replay, the API and Streamlit navigation. The GitHub Actions workflow runs checks and builds the container. The optional screenshot script uses Node, Playwright and an installed Chrome browser against a running dashboard.
 
+## Streamlit Community Cloud
+
+Deploy the `main` branch with `app/cloud.py` as the entry point and Python 3.12. The root requirements file installs this repository and its declared dependencies. No API keys or database secrets are needed. The demo uses only the synthetic sample, disables external data and uploads, and keeps each visitor’s experiments in a separate in-memory database. Download results before closing or refreshing the session. Use `app/dashboard.py` for the local version with persistent storage and market data imports.
+
 ## Local deployment
 
 - Set `DATABASE_URL` in an optional .env file using [.env.example](.env.example). For an existing PostgreSQL database, install `python -m pip install -e '.[postgres]'` and configure a postgresql+psycopg URL. Back up the archive before schema changes. PostgreSQL remains an unverified deployment option.
