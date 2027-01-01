@@ -40,9 +40,20 @@ def allocate(
     if method != "Equal weight":
         if np.min(np.linalg.eigvalsh(cov)) < 1e-12:
             raise ValueError("Singular covariance. Use more history or remove redundant assets.")
-        constraints = [{"type": "eq", "fun": lambda x: x.sum() - budget}]
+        constraints = [
+            {"type": "eq", "fun": lambda x: x.sum() - budget, "jac": lambda x: np.ones_like(x)}
+        ]
         if required is not None:
-            constraints.append({"type": "ineq", "fun": lambda x: x @ mu - required})
+            constraints.append(
+                {"type": "ineq", "fun": lambda x: x @ mu - required, "jac": lambda x: mu}
+            )
+            # A capped frontier endpoint can have a single feasible allocation.
+            # Start on the feasible side and differentiate the quadratic exactly.
+            if w @ mu < required:
+                seed = linprog(-mu, A_eq=np.ones((1, n)), b_eq=[budget], bounds=(0, cap))
+                if not seed.success or -seed.fun < required - 1e-10:
+                    raise ValueError("Required return exceeds the feasible set.")
+                w = seed.x
         if method == "Maximum Sharpe":
             best = linprog(-mu, A_eq=np.ones((1, n)), b_eq=[budget], bounds=(0, cap))
             if not best.success or -best.fun <= rf:
@@ -54,6 +65,9 @@ def allocate(
             obj,
             w,
             method="SLSQP",
+            jac=(lambda x: 200 * (cov @ x))
+            if method == "Minimum variance" and required is not None
+            else None,
             bounds=[(0, cap)] * n,
             constraints=constraints,
             options={"ftol": 1e-11, "maxiter": 600},

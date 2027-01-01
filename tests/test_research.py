@@ -31,6 +31,19 @@ def test_frontier():
     assert f.Volatility.is_monotonic_increasing
 
 
+def test_capped_frontier_endpoints_and_infeasible_target():
+    train = pd.DataFrame({"a": [0.02, 0, 0.02, 0], "b": [0.04, 0.04, -0.01, -0.01]})
+    # The diagonal covariance puts the unconstrained minimum beyond the cap.
+    for cap, cash in [(0.8, 0.0), (0.65, 0.15)]:
+        low = np.array([cap, 1 - cash - cap])
+        high = low[::-1]
+        mu = train.mean().to_numpy() * 252
+        levels = frontier(train, cap, cash)["Expected return"]
+        np.testing.assert_allclose(levels, np.linspace(low @ mu, high @ mu, 18), atol=1e-8)
+        with pytest.raises(ValueError, match="feasible"):
+            allocate(train, "Minimum variance", cap, cash, required=high @ mu + 0.01)
+
+
 def test_bootstrap_and_timing():
     assert np.allclose(bootstrap(pd.Series([0.01] * 20)), 1.01**20 - 1)
     p = np.exp(np.cumsum(np.random.default_rng(85).normal(0.001, 0.015, 400)))
