@@ -1,0 +1,345 @@
+* {
+  box-sizing: border-box
+}
+
+body {
+  background: #090f1b;
+  color: #edf4ff;
+  font: 14px/1.5 system-ui, sans-serif;
+  margin: 0;
+  --line: #243349;
+  --sub: #9cacc5;
+  --mint: #70e5cc;
+  --blue: #8bb7ff
+}
+
+.shell {
+  width: min(93%, 1260px);
+  margin: auto
+}
+
+header {
+  border-bottom: 1px solid var(--line);
+  background: #0c1422
+}
+
+.top,
+.heading,
+.row,
+.top strong,
+.download,
+.barlabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap
+}
+
+.top {
+  height: 72px
+}
+
+.top strong {
+  letter-spacing: 4px;
+  font-size: 19px
+}
+
+.top a {
+  color: #cfdbed
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 550
+}
+
+a:hover {
+  text-decoration: underline
+}
+
+.heading {
+  margin: 32px 0 20px
+}
+
+small {
+  color: var(--mint);
+  font: 600 11px ui-monospace, monospace;
+  letter-spacing: 1.5px
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: -.04em
+}
+
+h1 {
+  font-size: clamp(28px, 4vw, 37px)
+}
+
+h2 {
+  font-size: 18px;
+  letter-spacing: -.02em
+}
+
+.panel,
+.metric {
+  background: #101b2b;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  padding: 21px
+}
+
+.controls,
+#metrics,
+.bottom {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr)
+}
+
+.controls {
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  align-items: end
+}
+
+label,
+.metric span,
+#dates,
+footer,
+p {
+  font-size: 13px;
+  color: var(--sub)
+}
+
+select,
+button,
+.download {
+  font: 600 13px system-ui;
+  cursor: pointer;
+  border-radius: 8px;
+  color: inherit
+}
+
+select,
+.download {
+  height: 41px;
+  padding: 0 14px
+}
+
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: #0a1320;
+  color: #e5edfa;
+  border: 1px solid #344866
+}
+
+.download {
+  background: var(--mint);
+  color: #0b2630;
+  justify-content: center
+}
+
+.download:not([href]) {
+  opacity: .45;
+  pointer-events: none
+}
+
+#mode,
+#tabs {
+  display: flex;
+  background: #0b1322;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px
+}
+
+button {
+  padding: 9px 16px;
+  background: none;
+  border: 0;
+  color: var(--sub)
+}
+
+button:hover {
+  color: white
+}
+
+button[aria-pressed=true] {
+  color: white;
+  background: #253958
+}
+
+#metrics {
+  margin: 16px 0
+}
+
+.metric b {
+  display: block;
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 600;
+  letter-spacing: -.8px;
+  font-variant-numeric: tabular-nums
+}
+
+.metric:first-child b {
+  color: var(--mint)
+}
+
+.metric:nth-child(3) b {
+  color: #fc9c9d
+}
+
+#plot {
+  height: 355px;
+  margin-top: 10px;
+  min-width: 0
+}
+
+.bottom {
+  grid-template-columns: 1.2fr 1fr;
+  margin-top: 16px
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  margin-top: 14px
+}
+
+td,
+th {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px
+}
+
+th {
+  color: var(--sub);
+  font-weight: 500
+}
+
+td:first-child,
+th:first-child {
+  text-align: left
+}
+
+.barlabel {
+  margin: 14px 0 6px;
+  font: 12px ui-monospace, monospace
+}
+
+.track {
+  border-radius: 6px;
+  background: var(--line);
+  height: 6px;
+  overflow: hidden
+}
+
+.track div {
+  height: 100%;
+  border-radius: 6px
+}
+
+p {
+  margin: 17px 0 0
+}
+
+footer {
+  margin: 25px 0 36px;
+  line-height: 1.8
+}
+
+#notice:empty {
+  display: none
+}
+
+@media(max-width:850px) {
+  .controls,
+  #metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .heading {
+    margin-top: 20px
+  }
+
+  .panel,
+  .metric {
+    padding: 16px
+  }
+
+  .bottom {
+    grid-template-columns: 1fr
+  }
+
+  .row {
+    align-items: start
+  }
+}
+
+@media(max-width:540px) {
+  .shell {
+    width: 94%
+  }
+
+  .top {
+    height: 56px
+  }
+
+  .controls,
+  #metrics {
+    gap: 10px
+  }
+
+  .controls label:first-child,
+  .download {
+    grid-column: 1/-1
+  }
+
+  .controls label {
+    font-size: 12px
+  }
+
+  select {
+    padding-inline: 6px;
+    font-size: 12px
+  }
+
+  #tabs {
+    width: 100%;
+    justify-content: space-between
+  }
+
+  button {
+    padding: 8px 10px;
+    font-size: 12px
+  }
+
+  .metric {
+    padding: 12px
+  }
+
+  .metric span {
+    font-size: 12px
+  }
+
+  #plot {
+    height: 300px
+  }
+
+  .panel {
+    padding: 13px
+  }
+
+  td,
+  th {
+    font-size: 12px
+  }
+}

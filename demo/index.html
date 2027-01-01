@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUANTIS · Backtest explorer</title>
+<meta name="description" content="Compare 105 synthetic portfolio and trading simulations with transaction costs, risk measures and downloadable ledgers.">
+<link rel="stylesheet" href="site.css"><script defer src="plotly.js"></script><script defer src="lab.js"></script>
+</head><body>
+<header><div class="shell top"><strong><svg width="33" height="33" viewBox="0 0 32 32" fill="none" stroke="#71e3cf" stroke-width="3" aria-hidden="true"><path d="M3 16 16 3l13 13-13 13Z M10 16l6-6 6 6-6 6Z M18 18l11 11"/></svg> QUANTIS</strong>
+<a href="https://github.com/ChoudhuryUdayKrishna/quantis">GitHub ↗</a></div></header>
+<main class="shell">
+<div class="heading"><div><small>RESEARCH WORKSPACE &nbsp; / &nbsp; SYNTHETIC DATA</small><h1>Backtest explorer</h1></div>
+<div id="mode"><button id="portfolio" aria-pressed="true">Portfolio</button><button id="single" aria-pressed="false">Single asset</button></div></div>
+<div class="controls panel">
+<label><span id="kind">Allocation method</span><select id="model"></select></label>
+<label><span id="period">Rebalance every</span><select id="universe"></select></label>
+<label>Cost per trade side<select id="cost"></select></label>
+<a class="download" id="save" download>↓ &nbsp; Download run</a></div>
+<p id="notice" role="status">Loading the sample…</p>
+<div id="results" hidden>
+<div id="metrics"></div>
+<section class="panel">
+<div class="row"><div><h2 id="chartTitle">Portfolio value</h2><div id="dates"></div></div>
+<div id="tabs"><button aria-pressed="true">Equity</button><button aria-pressed="false">Drawdown</button><button aria-pressed="false">Weights</button></div></div>
+<div id="plot" aria-label="Daily backtest series"></div>
+</section>
+<div class="bottom"><section class="panel"><h2>Risk &amp; execution</h2>
+<table><thead><tr><th>Measure</th><th>Model</th><th id="baseline">Equal weight</th></tr></thead><tbody id="table"></tbody></table></section>
+<section class="panel"><h2>Closing allocation</h2><div id="weights"></div><p id="info"></p></section></div>
+</div>
+<footer>105 precomputed runs on fictional prices. Initial capital 100,000 units. One basis point (bp) equals 0.01%. Decisions use closing data and execute at the next open. No live trading.<br>
+<a href="https://github.com/ChoudhuryUdayKrishna/quantis/blob/main/docs/methodology.md">Methodology ↗</a> &nbsp; · &nbsp; <a href="https://github.com/ChoudhuryUdayKrishna/quantis#run-locally">Run the full Streamlit app ↗</a></footer>
+</main></body></html>
